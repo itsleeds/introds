@@ -41,3 +41,4 @@ The [Academic Integrity and Assistance Policy](https://secretariat.leeds.ac.uk/h
 - [Library Artificial Intelligence Guidance](https://library.leeds.ac.uk/info/1401/academic_skills/134/artificial_intelligence)
 - [Microsoft 365 Copilot](https://m365.cloud.microsoft/chat)
 - [GitHub Student Developer Pack](https://education.github.com/pack)
+- [Google Gemini for Students](https://gemini.google/students/)
