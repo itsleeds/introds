@@ -1,7 +1,10 @@
 pandas
+polars
+geopolars
 openpyxl
 seaborn
 matplotlib
 scipy
 statsmodels
 pyarrow
+
