@@ -126,7 +126,9 @@ train |>
 ## Bus stops in Leeds
 
 ```{r}
+#| eval: false
 library(osmextract)
+# Downloads West Yorkshire OSM extract from Geofabrik (run interactively; skipped in CI to avoid rate limits)
 bus_stops <- oe_get("Leeds, UK", layer = "points")
 names(bus_stops)
 ```
