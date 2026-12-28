@@ -1,0 +1,76 @@
+---
+title: "Task 1: Debugging the Excel Exercise (Python)"
+jupyter: python3
+format:
+  html:
+    toc: true
+---
+
+This Quarto document reproduces the Excel ParkRun analysis in Python (`pandas`, `seaborn`, `matplotlib`) — **with 5 deliberate errors** for debugging practice.
+
+Fix the errors in the code chunks below, remove `#| eval: false` (or run cells interactively), and render with `quarto render 4-statistics/task_excel_debug.qmd`!
+
+```{python}
+#| eval: false
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+import matplotlib.dates as mdates
+
+sns.set_theme(style="whitegrid")
+
+# Path to data (relative to 4-statistics/)
+path_to_file = "../00_data/ParkRunPerformanceData.xlsx"
+data = pd.read_excel(path_to_file, sheet_name="Sheet1")
+
+# Exploring the data
+print("---"Head of Data"---")  # ERROR 1: SyntaxError in string quotes
+print(data.head())
+data.info()
+print(data.describe())
+```
+
+```{python}
+#| eval: false
+# Rename columns
+if len(data.columns) >= 2:
+    data.columns = ["date", "run_time"]  # ERROR 2: Wrong column name ('run_time' instead of 'runtime')
+
+# Sorting the data
+data_sorted = data.sort_value(by="runtime")  # ERROR 3: Typo in method name (should be .sort_values)
+print(data_sorted.head())
+
+# Summary statistics
+summary_runtimes = pd.Series({
+    "count": data["runtime"].count(),
+    "mean_runtime": data["runtime"].mean(),
+    "slowest": data["runtime"].max(),
+    "fastest": data["runtime"].min(),
+})
+print(summary_runtimes)
+data["runtime_mins"] = data["runtime"].round(0)
+```
+
+```{python}
+#| eval: false
+# Quick histogram
+plt.figure()
+plt.histogram(data["runtime_mins"], bins=range(14, 34))  # ERROR 4: Typo (should be plt.hist)
+plt.title("Quick Histogram")
+plt.show()
+
+# Nicer histogram using Seaborn
+plt.figure(figsize=(10, 6))
+sns.histplot(
+    data=data,
+    binwidth=1,  # ERROR 5: Missing x="runtime" argument
+    color="steelblue",
+    edgecolor="white",
+    alpha=0.7,
+)
+plt.title("Park Run Times Distribution\nRecords from Aug 2012 to Aug 2015", fontsize=15)
+plt.xlabel("Run time (minutes)")
+plt.ylabel("Frequency")
+plt.xlim(14, 33)
+plt.show()
+```

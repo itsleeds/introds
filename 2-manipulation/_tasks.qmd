@@ -1,8 +1,8 @@
 
-In this section, we will practice data wrangling using Python and the `pandas` package. Follow the steps below to manipulate and explore a dataset.
+In this section, we will practice data wrangling using Python (`pandas`, plus a bonus look at `polars` and `geopolars`). Follow the steps below to manipulate and explore a dataset inside a Quarto document.
 
-1. Create a new Python script in your `scripts` folder and name it `2-data-wrangling-and-visualization.py`.
-2. Import pandas by adding the following line at the top of your script:
+1. Create a new Quarto document named `2-data-wrangling.qmd` with `jupyter: python3` in the YAML header.
+2. In your first `{python}` code chunk, import `pandas`:
    ```python
    import pandas as pd
    ```
@@ -31,7 +31,7 @@ In this section, we will practice data wrangling using Python and the `pandas` p
 
 ### Starter Code (Debug Me!)
 
-To help you get started, the script below demonstrates how to load and wrangle either dataset — **but it contains 5 deliberate bugs and will not run as written**. Copy it into `scripts/2-data-wrangling-and-visualization.py`, run it, read each error message carefully, and fix the bugs one by one.
+To help you get started, the code below demonstrates how to load and wrangle either dataset — **but it contains 5 deliberate bugs and will not run as written**. Copy it into a `{python}` chunk in `2-data-wrangling.qmd`, run the cell (or `quarto render 2-data-wrangling.qmd`), read each error message carefully, and fix the bugs one by one.
 
 ```python
 import pandas as pd
@@ -80,9 +80,45 @@ Look out for:
 
 </details>
 
+::: {.callout-tip collapse="true"}
+## Bonus: Fast Wrangling with `polars` and `geopolars`
+
+For larger transport datasets, **[Polars](https://docs.pola.rs/)** provides a fast, expressive DataFrame API, and **[GeoPolars](https://github.com/pola-rs/geopolars)** adds native geospatial expressions directly on top of Polars (both are pre-installed in Codespaces):
+
+```python
+import polars as pl
+import geopolars as geo
+
+crashes_pl = pl.read_csv(
+    "https://github.com/itsleeds/introds/releases/download/v2/crashes-leeds.csv"
+)
+
+# Median age by casualty type in Polars
+print(
+    crashes_pl.group_by("casualty_type")
+    .agg(
+        count=pl.len(),
+        median_age=pl.col("casualty_age").median(),
+    )
+    .sort("count", descending=True)
+)
+
+# Build native GeoPolars point geometries from longitude/latitude
+crashes_geo = (
+    crashes_pl.drop_nulls(["longitude", "latitude"])
+    .with_columns(
+        wkt=pl.format("POINT ({} {})", pl.col("longitude"), pl.col("latitude"))
+    )
+    .with_columns(geometry=geo.from_wkt("wkt", geo.PointXY))
+    .select("collision_index", "casualty_type", "casualty_severity", "geometry")
+)
+print(crashes_geo.head())
+```
+:::
+
 ---
 
-**R version:** If you prefer R, the same exercises are available in R. Create a new R script (`2-data-wrangling-and-visualization.R`), load the `tidyverse` package, and use `read_csv()` (either `"data/crashes.csv"` or `"https://github.com/itsleeds/introds/releases/download/v2/crashes-leeds.csv"`), `filter()`, `select()`, `group_by()`, and `summarise()` (with `na.rm = TRUE` for real data) to complete the same tasks.
+**R version:** If you prefer R, create `2-data-wrangling.qmd` with `{r}` code chunks, load the `tidyverse` package, and use `read_csv()` (either `"data/crashes.csv"` or `"https://github.com/itsleeds/introds/releases/download/v2/crashes-leeds.csv"`), `filter()`, `select()`, `group_by()`, and `summarise()` (with `na.rm = TRUE` for real data) to complete the same tasks.
 
 <details>
 <summary>R Starter Code (Debug Me! — 3 deliberate bugs)</summary>

@@ -1,0 +1,60 @@
+---
+title: "Task 2: Debugging the SPSS Exercise (Python)"
+jupyter: python3
+format:
+  html:
+    toc: true
+---
+
+This Quarto document reproduces the SPSS RunningData analysis in Python (`pandas`, `seaborn`, `scipy`, `statsmodels`) — **with 4 deliberate errors** for debugging practice.
+
+Fix the errors in the code chunks below, remove `#| eval: false` (or run cells interactively), and render with `quarto render 4-statistics/task_2_spss_debug.qmd`!
+
+```{python}
+#| eval: false
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+import scipy.stats as stats
+import statsmodels.formula.api as smf
+
+sns.set_theme(style="whitegrid")
+
+# Path to data (relative to 4-statistics/)
+path_to_file = "../00_data/RunningData.xlsx"
+data = pd.read_excel(path_to_file, sheet_name="Sheet1")
+data.columns = ["position", "time", "age_cat", "gender", "prev_runs"]
+
+# Subset only adults
+children_cats = ["10", "11-14", "15-17"]
+data_adults = data[~data["age_cat"].isin(children_cats)  # ERROR 1: Missing closing square bracket
+print(data_adults["time"].describe())
+```
+
+```{python}
+#| eval: false
+# Histogram of adult times
+plt.figure()
+sns.histplot(data=data_adults, x="timee", binwidth=1, color="steelblue", edgecolor="white")  # ERROR 2: Column typo
+plt.title("Histogram of Adult Times")
+plt.show()
+
+# Analysis by gender
+print(data_adults.groupby("gender")["time"].agg(["min", "mean", "median", "max"]))
+```
+
+```{python}
+#| eval: false
+# Independent samples t-test (male vs female)
+times_female_adults = data_adults[data_adults["gender"] == "F"]["time"]
+times_male_adults = data_adults[data_adults["gender"] == "M"]["time"]
+
+t_stat, p_val = stats.ttest_ind(times_male_adults)  # ERROR 3: Missing second sample argument
+print(f"t-statistic: {t_stat:.3f}, p-value: {p_val:.4f}")
+
+# Linear model
+data_adults["age"] = data_adults["age_cat"].str.extract(r"^(\d{2})").astype(float)
+model = smf.ols(formula="time ~ age + gender + prev_runs", data=data_adults)
+results = model  # ERROR 4: Forgot to call .fit() on the model object
+print(results.summary())
+```

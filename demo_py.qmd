@@ -55,6 +55,28 @@ plt.tight_layout()
 plt.show()
 ```
 
+## 4. Bonus: Fast Spatial Data Frames with Polars & GeoPolars
+
+Modern Python geospatial workflows increasingly pair **Polars** (a fast, multi-threaded DataFrame library) with **GeoPolars** (native spatial expressions on top of Polars):
+
+```{python}
+import polars as pl
+import geopolars as geo
+
+stations = pl.DataFrame(
+    {
+        "name": ["Leeds Station", "University of Leeds", "Headingley"],
+        "wkt": [
+            "POINT (-1.5476 53.7949)",
+            "POINT (-1.5550 53.8067)",
+            "POINT (-1.5762 53.8198)",
+        ],
+    }
+).with_columns(geometry=geo.from_wkt("wkt", geo.PointXY))
+
+print(stations.select("name", "geometry"))
+```
+
 ## Next Steps
 
 * Edit the code cells above or add your own cell using ```` ```{python} ````.
