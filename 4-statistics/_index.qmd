@@ -6,12 +6,12 @@ In this part of the practical, we will use what we have learned so far to perfor
   - [ParkRun Performance Data.xlsx](https://raw.githubusercontent.com/itsleeds/introds/refs/heads/main/00_data/ParkRunPerformanceData.xlsx)
   - [Running Data.xlsx](https://raw.githubusercontent.com/itsleeds/introds/refs/heads/main/00_data/RunningData.xlsx)
   
-2. Download the following scripts and try to run the code in them. Your job is to **debug these scripts** by fixing the intentional errors so they run correctly.
+2. Open the following Quarto debug notebooks (or standalone scripts) and try to run/render them. Your job is to **debug these files** by fixing the intentional errors so they execute cleanly:
   
-  - Script 1: the Excel exercise ([Python](https://github.com/itsleeds/introds/blob/main/4-statistics/task_excel_debug.py), [R](https://github.com/itsleeds/introds/blob/main/4-statistics/task_excel_debug.R))
-  - Script 2: the SPSS exercise ([Python](https://github.com/itsleeds/introds/blob/main/4-statistics/task_2_spss_debug.py), [R](https://github.com/itsleeds/introds/blob/main/4-statistics/task_2_spss_debug.R))
+  - Task 1 (Excel exercise): [Quarto Python (`task_excel_debug.qmd`)](https://github.com/itsleeds/introds/blob/main/4-statistics/task_excel_debug.qmd) · [Python script](https://github.com/itsleeds/introds/blob/main/4-statistics/task_excel_debug.py) · [R script](https://github.com/itsleeds/introds/blob/main/4-statistics/task_excel_debug.R)
+  - Task 2 (SPSS exercise): [Quarto Python (`task_2_spss_debug.qmd`)](https://github.com/itsleeds/introds/blob/main/4-statistics/task_2_spss_debug.qmd) · [Python script](https://github.com/itsleeds/introds/blob/main/4-statistics/task_2_spss_debug.py) · [R script](https://github.com/itsleeds/introds/blob/main/4-statistics/task_2_spss_debug.R)
 
-**R version:** If you prefer R, the same exercises are available in R. See the R script links above.
+**R version:** If you prefer R, the same exercises are available in R. See the R script links above (or paste the code into a `{r}` chunk inside a `.qmd` file).
 
 ## More Debugging Practice
 

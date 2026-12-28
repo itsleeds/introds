@@ -1,7 +1,7 @@
 
-In this section, we will practice data visualization using Python and the `matplotlib` and `seaborn` packages. Follow the steps below to create various types of plots.
+In this section, we will practice data visualization using Python and the `matplotlib` and `seaborn` packages inside a Quarto document. Follow the steps below to create various types of plots.
 
-Using the same script `2-data-wrangling-and-visualization.py` from the previous section, continue with the following tasks:
+Continue in your `2-data-wrangling.qmd` document (or create a new `3-visualisation.qmd` file with `jupyter: python3` in the YAML header) and add new `{python}` code chunks for the following tasks:
 
 If you have imported pandas and read in the `crashes` dataset (either the demo `crashes.csv` or the real Leeds 2025 [`crashes-leeds.csv`](https://github.com/itsleeds/introds/releases/download/v2/crashes-leeds.csv) dataset), you can proceed to the next steps. You will need to import `matplotlib.pyplot` and `seaborn` as well.
 
@@ -38,7 +38,7 @@ All the tasks below work identically because it uses the same core column names 
 
 ### Starter Code (Debug Me!)
 
-The plotting script below shows how to create and save both visualisations for either dataset — **but it contains 5 deliberate bugs and will not run as written**. Copy it into your script, run it, read each traceback, and fix the errors until both PNG files are created.
+The plotting code below shows how to create and save both visualisations for either dataset — **but it contains 5 deliberate bugs and will not run as written**. Copy it into a `{python}` chunk in your `.qmd` file, run it, read each traceback, and fix the errors until both plots render and both PNG files are created.
 
 ```python
 import pandas as pd
@@ -88,7 +88,7 @@ Look out for:
 
 ---
 
-**R version:** If you prefer R, the same exercises are available in R. Continue using the `2-data-wrangling-and-visualization.R` script (with either `crashes.csv` or `crashes-leeds.csv`), load `ggplot2` (part of `tidyverse`), and use `geom_boxplot()`, `geom_bar()`, and `ggsave()` to complete the same tasks.
+**R version:** If you prefer R, continue in your `.qmd` file with `{r}` chunks (using either `crashes.csv` or `crashes-leeds.csv`), load `ggplot2` (part of `tidyverse`), and use `geom_boxplot()`, `geom_bar()`, and `ggsave()` to complete the same tasks.
 
 <details>
 <summary>R Starter Code (Debug Me! — 3 deliberate bugs)</summary>
