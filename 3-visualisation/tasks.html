@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.11.10">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -79,7 +79,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="../site_libs/bootstrap/bootstrap-5ed72911a34d18786cfc3a3da55085a6.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
@@ -318,8 +318,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p>In this section, we will practice data visualization using Python and the <code>matplotlib</code> and <code>seaborn</code> packages. Follow the steps below to create various types of plots.</p>
-<p>Using the same script <code>2-data-wrangling-and-visualization.py</code> from the previous section, continue with the following tasks:</p>
+<p>In this section, we will practice data visualization using Python and the <code>matplotlib</code> and <code>seaborn</code> packages inside a Quarto document. Follow the steps below to create various types of plots.</p>
+<p>Continue in your <code>2-data-wrangling.qmd</code> document (or create a new <code>3-visualisation.qmd</code> file with <code>jupyter: python3</code> in the YAML header) and add new <code>{python}</code> code chunks for the following tasks:</p>
 <p>If you have imported pandas and read in the <code>crashes</code> dataset (either the demo <code>crashes.csv</code> or the real Leeds 2025 <a href="https://github.com/itsleeds/introds/releases/download/v2/crashes-leeds.csv"><code>crashes-leeds.csv</code></a> dataset), you can proceed to the next steps. You will need to import <code>matplotlib.pyplot</code> and <code>seaborn</code> as well.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -367,7 +367,7 @@ Tip
 </ol>
 <section id="starter-code-debug-me" class="level3">
 <h3 class="anchored" data-anchor-id="starter-code-debug-me">Starter Code (Debug Me!)</h3>
-<p>The plotting script below shows how to create and save both visualisations for either dataset — <strong>but it contains 5 deliberate bugs and will not run as written</strong>. Copy it into your script, run it, read each traceback, and fix the errors until both PNG files are created.</p>
+<p>The plotting code below shows how to create and save both visualisations for either dataset — <strong>but it contains 5 deliberate bugs and will not run as written</strong>. Copy it into a <code>{python}</code> chunk in your <code>.qmd</code> file, run it, read each traceback, and fix the errors until both plots render and both PNG files are created.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplt <span class="im">as</span> plt</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> seaborn <span class="im">as</span> sns</span>
@@ -412,7 +412,7 @@ Hints (if you get stuck)
 </ol>
 </details>
 <hr>
-<p><strong>R version:</strong> If you prefer R, the same exercises are available in R. Continue using the <code>2-data-wrangling-and-visualization.R</code> script (with either <code>crashes.csv</code> or <code>crashes-leeds.csv</code>), load <code>ggplot2</code> (part of <code>tidyverse</code>), and use <code>geom_boxplot()</code>, <code>geom_bar()</code>, and <code>ggsave()</code> to complete the same tasks.</p>
+<p><strong>R version:</strong> If you prefer R, continue in your <code>.qmd</code> file with <code>{r}</code> chunks (using either <code>crashes.csv</code> or <code>crashes-leeds.csv</code>), load <code>ggplot2</code> (part of <code>tidyverse</code>), and use <code>geom_boxplot()</code>, <code>geom_bar()</code>, and <code>ggsave()</code> to complete the same tasks.</p>
 <details>
 <summary>
 R Starter Code (Debug Me! — 3 deliberate bugs)

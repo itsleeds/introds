@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.11.10">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -79,7 +79,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="../site_libs/bootstrap/bootstrap-5ed72911a34d18786cfc3a3da55085a6.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
@@ -328,9 +328,9 @@ Tip
 </div>
 <p>Setting up your first(?) project:</p>
 <ol type="1">
-<li><p>In your IDE (VS Code example shown), go to <code>File</code> &gt; <code>New Folder...</code> and name it <code>DS-intro-2025</code>.</p>
+<li><p>In your IDE (VS Code or Positron), go to <code>File</code> &gt; <code>New Folder...</code> and name it <code>DS-intro-2026</code>.</p>
 <ul>
-<li>Alternatively, open a terminal and run: <code>mkdir DS-intro-2025</code></li>
+<li>Alternatively, open a terminal and run: <code>mkdir DS-intro-2026</code></li>
 <li>Open the folder in your IDE.</li>
 </ul>
 <p><strong>Note</strong>: The exact steps may vary slightly in Positron or RStudio, but the concept of project organization remains the same.</p></li>
@@ -350,18 +350,18 @@ Tip
 <p>Some students use a project environment manager instead of a plain <code>venv</code>. If you use <code>pixi</code> or <code>uv</code> on your own machine, create the environment before you start.</p>
 <p>With <code>pixi</code>:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pixi</span> init .</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">pixi</span> add python pandas openpyxl seaborn matplotlib scipy statsmodels pyarrow</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">pixi</span> add python pandas polars openpyxl seaborn matplotlib scipy statsmodels pyarrow</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>With <code>uv</code>:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> init .</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> add pandas openpyxl seaborn matplotlib scipy statsmodels pyarrow</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Either way you get a working Python with every package this practical uses — the same list as <code>requirements.txt</code>. Run your scripts inside that environment:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pixi</span> run python scripts/1-basics-intro.py</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run python scripts/1-basics-intro.py</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> add pandas polars geopolars openpyxl seaborn matplotlib scipy statsmodels pyarrow</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Either way you get a working Python with every package this practical uses — the same list as <code>requirements.txt</code>. Render your Quarto documents or run scripts inside that environment:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pixi</span> run quarto render 1-basics-intro.qmd</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run quarto render 1-basics-intro.qmd</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </div>
 <ol start="2" type="1">
-<li>Create two folders in the project directory: <code>data</code> and <code>scripts</code>.</li>
+<li>Create a <code>data</code> folder in the project directory (for downloaded datasets). Your <code>.qmd</code> notebooks can live right in the project root.</li>
 </ol>
 <p>Now using the console <strong><em>only</em></strong>:</p>
 <ol start="3" type="1">
@@ -369,7 +369,7 @@ Tip
 <li>Now try: <code>2 + 2</code> and hit Enter.</li>
 <li>Find what the current working directory is by typing:</li>
 </ol>
-<div id="08e0c708" class="cell" data-execution_count="1">
+<div id="1b31e885" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> os</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>os.getcwd()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
@@ -377,9 +377,9 @@ Tip
 <li><p>Assign the value <code>10</code> to a variable named <code>my_number</code> using the assignment operator <code>=</code>.</p></li>
 <li><p>Print the value of <code>my_number</code> to the console. Did it work?</p></li>
 </ol>
-<p>Now, let’s create your first Python script:</p>
+<p>Now, let’s create your first <strong>Quarto document</strong> (<code>.qmd</code>) with Python code:</p>
 <ol start="8" type="1">
-<li>In VS Code, go to <code>File</code> &gt; <code>New File</code> and save it with a <code>.py</code> extension.</li>
+<li>In VS Code / Codespaces, go to <code>File</code> &gt; <code>New File</code> and save it as <code>1-basics-intro.qmd</code> (or open <code>demo_py.qmd</code> in this repository to see a complete example).</li>
 </ol>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -391,35 +391,39 @@ Note
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Python scripts allow you to write and save your code. You can run the code directly from the script, and it helps you keep your work organised.</p>
-<p>Think of the script as a recipe that you can follow again and again! If you want to repeat your analysis or share it with others, having it in a script makes it easy.</p>
-<p>All lines in the script that start with <code>#</code> are comments. They are not executed as code but are there to help explain what the code does.</p>
+<p>Quarto documents (<code>.qmd</code>) combine formatted narrative text (Markdown) with runnable Python (or R) code chunks in a single reproducible file — ideal for practicals, coursework, and your dissertation.</p>
+<p>Think of a <code>.qmd</code> file as a reproducible recipe that you can execute cell-by-cell interactively or render into a clean HTML/PDF/Word report with <code>quarto render</code>.</p>
+<p>All lines inside a Python code chunk that start with <code>#</code> are comments. They are not executed as code but explain what the code does.</p>
 </div>
 </div>
 <ol start="9" type="1">
-<li><p>Save the script in the <code>scripts</code> folder as <code>1-basics-intro.py</code>.</p></li>
-<li><p>Type the following code in the new script:</p></li>
-</ol>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># This is my first Python script</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Hello, world!"</span>)</span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>my_number <span class="op">=</span> <span class="dv">10</span></span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(my_number)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<ol start="11" type="1">
-<li><p>Run the code in the script by clicking the play button or using the terminal: <code>python scripts/1-basics-intro.py</code>. Observe the output.</p></li>
-<li><p>Create a list with 1000 random numbers between 0 and 100. For this, you can use the <code>random</code> module. Assign this list to a variable named <code>random_numbers</code>. Check how to specify the range in the <code>random.uniform()</code> function by typing <code>help(random.uniform)</code> in the console.</p></li>
+<li><p>Add the following YAML header and Python code chunk to <code>1-basics-intro.qmd</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Basics of Python"</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="an">jupyter:</span><span class="co"> python3</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="co"># This is my first Python code chunk in Quarto</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Hello, world!"</span>)</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>my_number <span class="op">=</span> <span class="dv">10</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(my_number)</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<li><p>Run the code chunk interactively by clicking <strong>Run Cell</strong> above the chunk (or pressing <code>Ctrl + Shift + Enter</code>), and render the full document by clicking <strong>Preview</strong> (<code>Ctrl + Shift + K</code>) or running <code>quarto render 1-basics-intro.qmd</code> in the terminal.</p></li>
+<li><p>Add a second code chunk that creates a list with 1000 random numbers between 0 and 100 using the <code>random</code> module and assigns it to <code>random_numbers</code>. Check how to specify the range in <code>random.uniform()</code> by typing <code>help(random.uniform)</code> in the console.</p></li>
 </ol>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> random</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>random_numbers <span class="op">=</span> [random.uniform(<span class="dv">0</span>, <span class="dv">100</span>) <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1000</span>)]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<ol start="13" type="1">
-<li>Install the <code>pandas</code> package by typing <code>pip install pandas</code> in the terminal. We won’t use it now, we will import it in the next part.</li>
+<ol start="12" type="1">
+<li>Check that <code>pandas</code> and <code>polars</code> are available in your environment (in Codespaces they are pre-installed; on your own laptop run <code>uv pip install pandas polars</code> or <code>pip install pandas polars</code>). We will import them in the next section.</li>
 </ol>
 <p><strong>Optional:</strong></p>
-<ol start="14" type="1">
-<li>Calculate the mean and standard deviation of the <code>random_numbers</code> list using the <code>statistics</code> module or <code>numpy</code>. Print the results to the console.</li>
-<li>Save your script by clicking <code>File</code> &gt; <code>Save</code> or pressing <code>Ctrl + S</code> (or <code>Cmd + S</code> on Mac).</li>
+<ol start="13" type="1">
+<li>Calculate the mean and standard deviation of <code>random_numbers</code> using the <code>statistics</code> module or <code>numpy</code>. Print the results in a new code chunk.</li>
+<li>Save your Quarto document (<code>Ctrl + S</code> / <code>Cmd + S</code>) and re-render it.</li>
 </ol>
 <hr>
-<p><strong>R version:</strong> If you prefer R, the same exercises are available in R. Create a new R script (<code>1-basics-intro.R</code>) and follow the equivalent steps using R syntax (e.g., <code>print("Hello, world!")</code>, <code>my_number &lt;- 10</code>, <code>runif(1000, 0, 100)</code>).</p>
+<p><strong>R version:</strong> If you prefer R, create <code>1-basics-intro.qmd</code> with <code>{r}</code> code chunks instead of <code>{python}</code> (or start from <code>demo_r.qmd</code>), using R syntax (e.g., <code>print("Hello, world!")</code>, <code>my_number &lt;- 10</code>, <code>runif(1000, 0, 100)</code>).</p>
 
 
 
